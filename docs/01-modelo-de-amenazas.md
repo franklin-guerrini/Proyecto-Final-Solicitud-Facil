@@ -17,3 +17,4 @@ La aplicación almacena los siguientes datos:
 - Datos de solicitudes: número de identificación, asunto, descripción y estado.
 - Datos de seguimiento: fecha de creación y actualizaciones del estado.
 - Datos de seguridad: información de eventos de inicio y cierre de sesión, intentos fallidos y cambios de estado registrados en los logs.
+## diagrama de flujo de datos (DFD)<img width="1536" height="1024" alt="SolicitudFácil_ Diagrama de Arquitectura Web" src="https://github.com/user-attachments/assets/d6d2f684-73a1-4c09-8848-b42e0edf4eb3" />
