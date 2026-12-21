@@ -102,6 +102,106 @@ en la verificación de la base de datos. Se recomienda controlar las excepciones
 sensible en los mensajes de error.
 
 
+## 3. Identificación y evaluación de riesgos de seguridad
+
+Se identificaron cinco escenarios de riesgo relacionados con
+la configuración, autenticación y control de acceso de
+SolicitudFácil. El análisis se fundamenta en la revisión del
+código fuente y el modelo de amenazas STRIDE del CHECK 1.
+
+Las puntuaciones CVSS v3.1 representan la gravedad potencial
+de cada escenario bajo las condiciones descritas. No constituyen
+evidencia de explotación exitosa.
+
+### Riesgo 1. Uso de clave secreta predeterminada
+
+**CWE:** CWE-798 - Uso de credenciales codificadas.
+
+**Evidencia:** En app.py, SECRET_KEY utiliza una clave
+predeterminada cuando no existe la variable de entorno.
+
+**Impacto:** Si se utiliza esta clave conocida, un atacante
+podría falsificar cookies de sesión y comprometer cuentas.
+
+**CVSS v3.1:** 9.1 - Crítico.
+
+**Vector:** CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:N
+
+**Mitigación:** Exigir una clave secreta robusta mediante
+variables de entorno y evitar valores predeterminados conocidos.
+
+
+### Riesgo 2. Cookies de sesión sin atributo Secure
+
+**CWE:** CWE-614 - Información sensible en cookies sin Secure.
+
+**Evidencia:** La configuración predeterminada de
+COOKIE_SECURE es false.
+
+**Impacto:** Si la aplicación permite conexiones HTTP,
+las cookies podrían transmitirse sin cifrado y quedar
+expuestas a interceptación.
+
+**CVSS v3.1:** 5.9 - Medio.
+
+**Vector:** CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:N/A:N
+
+**Mitigación:** Activar COOKIE_SECURE=true en producción,
+utilizar HTTPS y verificar la configuración de las sesiones.
+
+
+### Riesgo 3. Acceso no autorizado a solicitudes
+
+**CWE:** CWE-639 - Omisión de autorización mediante una clave controlada por el usuario.
+
+**Evidencia:** El sistema administra solicitudes asociadas a clientes. El código incorpora filtrado por usuario, por
+lo que se requiere comprobar que no existan rutas que permitan consultar solicitudes ajenas.
+
+**Impacto:** Si falla la autorización, un cliente podría acceder a información privada de otros usuarios.
+
+**CVSS v3.1:** 6.5 - Medio.
+
+**Vector:** CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:H/I:N/A:N
+
+**Mitigación:** Verificar la propiedad de cada solicitud desde el servidor y realizar pruebas con diferentes usuarios.
+
+
+### Riesgo 4. Ataques de fuerza bruta
+
+**CWE:** CWE-307 - Restricción inadecuada de intentos excesivos de autenticación.
+
+**Evidencia:** El inicio de sesión utiliza Flask-Limiter con un límite de cinco solicitudes por minuto. Es necesario
+verificar su eficacia y persistencia.
+
+**Impacto:** Si la limitación puede eludirse, un atacante podría realizar intentos automatizados para comprometer
+cuentas de clientes o administradores.
+
+**CVSS v3.1:** 7.4 - Alto.
+
+**Vector:** CVSS:3.1/AV:N/AC:H/PR:N/UI:N/S:U/C:H/I:H/A:N
+
+**Mitigación:** Verificar el funcionamiento de Flask-Limiter, utilizar almacenamiento persistente y supervisar los
+intentos fallidos de autenticación.
+
+
+### Riesgo 5. Modificación no autorizada de solicitudes
+
+**CWE:** CWE-862 - Falta de autorización.
+
+**Evidencia:** La aplicación permite actualizar estados mediante una función administrativa protegida por roles.
+Se requiere comprobar que un cliente no pueda ejecutar esta operación.
+
+**Impacto:** Si falla la validación de permisos, un cliente podría modificar estados de solicitudes sin autorización,
+afectando la integridad del seguimiento.
+
+**CVSS v3.1:** 6.5 - Medio.
+
+**Vector:** CVSS:3.1/AV:N/AC:L/PR:L/UI:N/S:U/C:N/I:H/A:N
+
+**Mitigación:** Mantener la autorización del lado del servidor y comprobar mediante pruebas que solamente los
+administradores puedan modificar estados.
+
+
 ## 4. Priorización de riesgos de seguridad
 
 La priorización de los riesgos de Solicitud Fácil se establece considerando su impacto potencial sobre la confidencialidad, integridad y disponibilidad de la información, así como los controles de seguridad existentes.
