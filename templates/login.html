@@ -9,13 +9,13 @@
     </div>
 
     <form class="card" method="post">
-        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        <input type="password" name="password" maxlength="128" required autocomplete="current-password">
 
         <h2>Acceso</h2>
 
         <label>
             Usuario
-            <input name="username" required autocomplete="username">
+            <input name="username" maxlength="40" required autocomplete="username">
         </label>
 
         <label>
