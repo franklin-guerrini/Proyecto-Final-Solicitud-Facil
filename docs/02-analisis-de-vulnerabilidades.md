@@ -24,3 +24,11 @@ Control de seguridad: Configurar una clave secreta robusta mediante variables de
 cuando la aplicación funcione mediante HTTPS.
 
 
+### A03:2025 - Fallas en la cadena de suministro de software
+
+Este riesgo ocurre cuando una aplicación utiliza dependencias o componentes de terceros que presentan vulnerabilidades de seguridad o han sido comprometidos.
+En SolicitudFácil, el uso de bibliotecas como Flask, SQLAlchemy y Flask-WTF podría representar un riesgo si contienen
+vulnerabilidades conocidas o no se mantienen actualizadas.
+
+Control de seguridad: Revisar periódicamente las dependencias mediante herramientas como pip-audit, mantener versiones
+seguras y verificar la procedencia de los componentes utilizados.
