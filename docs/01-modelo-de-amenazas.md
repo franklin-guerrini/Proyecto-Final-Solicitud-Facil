@@ -30,7 +30,8 @@ La aplicación almacena los siguientes datos:
 | 12  | Servidor de alojamiento| Permite publicar la aplicación en Render.    | Alta |
 
 
-### Diagrama de flujo de datos (DFD)<img width="1536" height="1024" alt="SolicitudFácil_ Diagrama de Arquitectura Web" src="https://github.com/user-attachments/assets/d6d2f684-73a1-4c09-8848-b42e0edf4eb3" 
+### Diagrama de flujo de datos (DFD)
+<img src="https://github.com/user-attachments/assets/d6d2f684-73a1-4c09-8848-b42e0edf4eb3" alt="SolicitudFácil_ Diagrama de Arquitectura Web" width="1536" height="1024">  
 
                                       
 
