@@ -9,7 +9,7 @@
     </div>
 
     <form class="card" method="post">
-        <input type="password" name="password" maxlength="128" required autocomplete="current-password">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
 
         <h2>Acceso</h2>
 
@@ -22,6 +22,7 @@
             Contraseña
             <input type="password"
                    name="password"
+                   maxlength="128"
                    required
                    autocomplete="current-password">
         </label>
