@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="formpage">
+
+    <a href="{{ url_for('panel') }}">← Volver</a>
+
+    <span class="tag">NUEVA SOLICITUD</span>
+
+    <h1>¿Qué necesitas reportar?</h1>
+
+    <form class="card" method="post">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <label>
+            Asunto
+            <input
+                name="subject"
+                maxlength="100"
+                minlength="3"
+                placeholder="Ej. Lámpara dañada"
+                required>
+        </label>
+
+        <label>
+            Descripción
+            <textarea
+                name="description"
+                rows="5"
+                minlength="5"
+                maxlength="500"
+                placeholder="Describe el problema..."
+                required></textarea>
+        </label>
+
+        <button class="btn" type="submit">Enviar solicitud</button>
+
+    </form>
+</section>
+{% endblock %}
