@@ -1,12 +1,10 @@
 {% extends "base.html" %}
 
 {% block content %}
-
 <div class="heading">
     <div>
         <span class="tag">PANEL</span>
         <h1>Hola, {{ me.username }}</h1>
-
         <p>
             {% if me.role == 'admin' %}
                 Todas las solicitudes registradas.
@@ -17,9 +15,7 @@
     </div>
 
     {% if me.role == 'usuario' %}
-        <a class="btn" href="{{ url_for('new_ticket') }}">
-            ＋ Nueva solicitud
-        </a>
+        <a class="btn" href="{{ url_for('new_ticket') }}">＋ Nueva solicitud</a>
     {% endif %}
 </div>
 
@@ -31,27 +27,44 @@
         <table>
             <tr>
                 <th>Asunto</th>
-
-                {% if me.role == 'admin' %}
-                    <th>Usuario</th>
-                {% endif %}
-
+                {% if me.role == 'admin' %}<th>Usuario</th>{% endif %}
                 <th>Estado</th>
-
-                {% if me.role == 'admin' %}
-                    <th>Actualizar</th>
-                {% endif %}
+                {% if me.role == 'admin' %}<th>Actualizar</th>{% endif %}
             </tr>
 
             {% for t in tickets %}
             <tr>
                 <td>
-                    <b>{{ t.subject }}</b>
+                    <a href="{{ url_for('ticket_detail', ticket_id=t.id) }}"><b>{{ t.subject }}</b></a>
                     <small>{{ t.description }}</small>
                 </td>
 
                 {% if me.role == 'admin' %}
-                    <td>{{ t.owner.username }}</td>
+                <td>{{ t.owner.username }}</td>
                 {% endif %}
 
+                <td>{{ t.status }}</td>
+
+                {% if me.role == 'admin' %}
+                <td>
+                    <form method="post" action="{{ url_for('change_status', ticket_id=t.id) }}">
+                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                        <select name="status" aria-label="Estado">
+                            {% for s in ['Recibida', 'En proceso', 'Resuelta'] %}
+                            <option value="{{ s }}" {% if t.status == s %}selected{% endif %}>{{ s }}</option>
+                            {% endfor %}
+                        </select>
+                        <button class="btn" type="submit">Guardar</button>
+                    </form>
+                </td>
+                {% endif %}
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+    {% else %}
+        <p>No hay solicitudes todavía.</p>
+    {% endif %}
+</section>
+{% endblock %}
               
