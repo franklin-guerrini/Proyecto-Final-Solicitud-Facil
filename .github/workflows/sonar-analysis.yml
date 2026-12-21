@@ -1,6 +1,6 @@
 name: SonarQube Cloud
 on:
-  push:
+  workflow_dispatch:
     branches:
       - master
   pull_request:
