@@ -18,6 +18,11 @@ La aplicación almacena los siguientes datos:
                                       
 
 
+
+
+
+
+
 ### Identificación de Amenazas – Tabla STRIDE
 
 **Aplicación:** SolicitudFácil – Plataforma Web de Atención al Cliente.
