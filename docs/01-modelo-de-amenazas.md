@@ -12,7 +12,24 @@ La aplicación almacena los siguientes datos:
 - Datos de solicitudes: número de identificación, asunto, descripción y estado.
 - Datos de seguimiento: fecha de creación y actualizaciones del estado.
 - Datos de seguridad: información de eventos de inicio y cierre de sesión, intentos fallidos y cambios de estado registrados en los logs.
-  
+
+
+  ### Identificación de activos y criticidad
+| N.º | Activo                 |       Descripción                            | Criticidad |
+| 1   | Datos de clientes      | Información de las cuentas registradas.      | Alta |
+| 2   | Credenciales           | Contraseñas almacenadas mediante hash.       | Alta |
+| 3   | Base de datos SQLite   | Almacena usuarios y solicitudes.             | Alta |
+| 4   | Sesiones               | Mantienen la autenticación de los usuarios.  | Alta |
+| 5   | Solicitudes            | Contienen consultas y reclamos de clientes.  | Alta |
+| 6   | Roles y permisos       | Controlan las funciones de cada usuario.     | Alta |
+| 7   | Backend Flask          | Procesa las operaciones y reglas de negocio. | Alta |
+| 8   | Interfaz web           | Permite la interacción con la aplicación.    | Media |
+| 9   | Clave secreta          | Protege las sesiones de Flask.               | Alta |
+| 10  | Registros de auditoría | Permiten revisar eventos y actividades.      | Media |
+| 11  | Código fuente          | Archivos y configuración de la aplicació.    | Alta |
+| 12  | Servidor de alojamiento| Permite publicar la aplicación en Render.    | Alta |
+
+
 ### Diagrama de flujo de datos (DFD)<img width="1536" height="1024" alt="SolicitudFácil_ Diagrama de Arquitectura Web" src="https://github.com/user-attachments/assets/d6d2f684-73a1-4c09-8848-b42e0edf4eb3" 
 
                                       
