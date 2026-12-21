@@ -32,3 +32,74 @@ vulnerabilidades conocidas o no se mantienen actualizadas.
 
 Control de seguridad: Revisar periódicamente las dependencias mediante herramientas como pip-audit, mantener versiones
 seguras y verificar la procedencia de los componentes utilizados.
+
+
+### A04:2025 - Fallas criptográficas
+
+Este riesgo ocurre cuando los datos sensibles no cuentan con mecanismos adecuados de protección criptográfica.
+En Solicitud Fácil, las contraseñas y las sesiones de los clientes podrían verse comprometidas si se utilizan mecanismos de protección débiles o configuraciones inseguras.
+
+Control de seguridad: La aplicación utiliza Argon2 para proteger las contraseñas mediante hashing. Se recomienda mantener una clave secreta robusta y utilizar HTTPS para proteger las sesiones.
+
+
+### A05:2025 - Inyección
+
+Este riesgo ocurre cuando una aplicación procesa entradas maliciosas que pueden alterar la ejecución de consultas
+o comandos.
+En Solicitud Fácil, un atacante podría intentar introducir instrucciones SQL maliciosas en los formularios de registro,
+inicio de sesión o creación de solicitudes.
+
+Control de seguridad: La aplicación utiliza SQLAlchemy para realizar consultas parametrizadas y valida los datos recibidos, reduciendo el riesgo de inyección SQL.
+
+
+### A06:2025 - Diseño inseguro
+
+Este riesgo ocurre cuando una aplicación presenta debilidades de seguridad relacionadas con su diseño y funcionamiento.
+En Solicitud Fácil, un diseño inadecuado de los permisos podría permitir que los clientes accedan a solicitudes ajenas o realicen operaciones reservadas a los administradores.
+
+Control de seguridad: La aplicación establece roles de usuario y administrador, verifica los permisos desde el servidor y restringe el acceso a las solicitudes según el usuario autenticado.
+
+
+### A07:2025 - Fallas de autenticación
+
+Este riesgo ocurre cuando los mecanismos de autenticación presentan debilidades que facilitan el acceso no autorizado
+a las cuentas de los usuarios.
+En Solicitud Fácil, un atacante podría intentar acceder a cuentas de clientes mediante contraseñas robadas o múltiples
+intentos de inicio de sesión.
+
+Control de seguridad: La aplicación utiliza Argon2 para proteger las contraseñas y Flask-Limiter para restringir
+los intentos de autenticación a cinco por minuto.
+
+
+### A08:2025 - Fallas de integridad de software o datos
+
+Este riesgo ocurre cuando una aplicación no verifica adecuadamente la integridad de los componentes o datos
+utilizados durante su funcionamiento.
+En Solicitud Fácil, la incorporación de componentes comprometidos o modificaciones no autorizadas podría
+afectar la integridad del sistema y de las solicitudes.
+
+Control de seguridad: Se recomienda verificar la procedencia de las dependencias, controlar los cambios del código
+mediante GitHub y utilizar herramientas de análisis de seguridad antes del despliegue.
+
+
+### A09:2025 - Fallas de registro y alertas de seguridad
+
+Este riesgo ocurre cuando una aplicación no registra adecuadamente los eventos de seguridad o no permite
+detectar actividades sospechosas.
+En Solicitud Fácil, la ausencia de registros suficientes podría dificultar la identificación de accesos no
+autorizados o modificaciones indebidas de solicitudes.
+
+Control de seguridad: La aplicación registra eventos de inicio de sesión, intentos fallidos y cambios de estado.
+Se recomienda complementar estos registros con mecanismos de supervisión y alertas de seguridad.
+
+
+### A10:2025 - Manejo incorrecto de condiciones excepcionales
+
+Este riesgo ocurre cuando una aplicación no controla adecuadamente los errores o situaciones inesperadas
+durante su funcionamiento.
+En Solicitud Fácil, un error no controlado podría provocar interrupciones del servicio o exponer información técnica
+sobre el funcionamiento interno de la aplicación.
+
+Control de seguridad: La aplicación utiliza respuestas personalizadas para errores 403 y 404, y registra fallos
+en la verificación de la base de datos. Se recomienda controlar las excepciones y evitar mostrar información
+sensible en los mensajes de error.
