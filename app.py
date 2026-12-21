@@ -177,11 +177,24 @@ def create_app(config=None):
 
     @app.errorhandler(403)
     def forbidden(_): return render_template("error.html", code=403, message="No tienes permiso para esta acción."), 403
+   
     @app.errorhandler(404)
     def missing(_): return render_template("error.html", code=404, message="No se encontró la solicitud."), 404
+    
+
+    @app.errorhandler(500)
+    def internal_error(error):
+        db.session.rollback()
+        app.logger.error("Error interno del servidor")
+        return render_template(
+            "error.html",
+            code=500,
+            message="Ocurrió un error interno. Inténtalo nuevamente."
+        ), 500
 
     @app.cli.command("crear-admin")
     def create_admin():
+    
         import getpass
         username = input("Usuario administrador: ").strip().lower()
         password = getpass.getpass("Contraseña (mínimo 12 caracteres): ")
