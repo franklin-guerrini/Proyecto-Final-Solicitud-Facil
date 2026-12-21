@@ -1,0 +1,11 @@
+FROM python:3.13-slim
+WORKDIR /app
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+COPY app.py .
+COPY templates ./templates
+COPY static ./static
+RUN useradd --create-home appuser && mkdir instance logs && chown appuser instance logs
+USER appuser
+EXPOSE 10000
+CMD ["sh", "-c", "exec gunicorn --workers 1 --bind 0.0.0.0:${PORT:-10000} 'app:create_app()'"]
