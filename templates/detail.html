@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="formpage">
+    <a href="{{ url_for('panel') }}">← Volver</a>
+    <span class="tag">SOLICITUD #{{ ticket.id }}</span>
+    <h1>{{ ticket.subject }}</h1>
+
+    <div class="card">
+        <p>{{ ticket.description }}</p>
+        <p><b>Estado:</b> {{ ticket.status }}</p>
+        <p><b>Fecha (UTC):</b> {{ ticket.created_at.strftime('%d/%m/%Y %H:%M') }}</p>
+        {% if me.role == 'admin' %}
+        <p><b>Usuario:</b> {{ ticket.owner.username }}</p>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
