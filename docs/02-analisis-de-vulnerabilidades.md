@@ -100,3 +100,23 @@ sobre el funcionamiento interno de la aplicación.
 Control de seguridad: La aplicación utiliza respuestas personalizadas para errores 403 y 404, y registra fallos
 en la verificación de la base de datos. Se recomienda controlar las excepciones y evitar mostrar información
 sensible en los mensajes de error.
+
+
+## 4. Priorización de riesgos de seguridad
+
+La priorización de los riesgos de Solicitud Fácil se establece considerando su impacto potencial sobre la confidencialidad, integridad y disponibilidad de la información, así como los controles de seguridad existentes.
+
+| Prioridad | Riesgo | Nivel preliminar | Justificación |
+|---|---|---|---|
+| 1 | Clave secreta predeterminada | Alta | Una clave conocida podría comprometer la integridad de las sesiones y facilitar la suplantación de usuarios. |
+| 2 | Cookies sin atributo Secure | Alta | Si se utiliza HTTP, las cookies de sesión podrían transmitirse sin cifrado y quedar expuestas. |
+| 3 | Acceso no autorizado a solicitudes | Alta | Podría permitir la consulta de información privada de otros clientes o el uso indebido de funciones administrativas. |
+| 4 | Ataques de fuerza bruta | Media | Los intentos automatizados podrían comprometer cuentas si la limitación de solicitudes resulta insuficiente. |
+| 5 | Modificación no autorizada de solicitudes | Media | Podría alterar el seguimiento de los reclamos y afectar la integridad de la información. |
+
+### Justificación de la priorización
+
+Se recomienda corregir primero la configuración de la clave secreta y las cookies de sesión, debido a su importancia
+para proteger la autenticación de los usuarios.
+Posteriormente, se deben verificar los controles de acceso y la protección frente a intentos automatizados de inicio
+de sesión, así como las restricciones para modificar solicitudes. Esta priorización es preliminar y deberá ajustarse según los resultados de las pruebas de seguridad y la evaluación CVSS.
