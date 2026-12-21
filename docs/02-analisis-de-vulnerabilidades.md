@@ -116,7 +116,4 @@ La priorización de los riesgos de Solicitud Fácil se establece considerando su
 
 ### Justificación de la priorización
 
-Se recomienda corregir primero la configuración de la clave secreta y las cookies de sesión, debido a su importancia
-para proteger la autenticación de los usuarios.
-Posteriormente, se deben verificar los controles de acceso y la protección frente a intentos automatizados de inicio
-de sesión, así como las restricciones para modificar solicitudes. Esta priorización es preliminar y deberá ajustarse según los resultados de las pruebas de seguridad y la evaluación CVSS.
+Se recomienda corregir primero la configuración de la clave secreta y las cookies de sesión, debido al riesgo que representan para la autenticación y la protección de las sesiones de los usuarios. Posteriormente, se deben verificar los controles de acceso, la protección frente a intentos automatizados de inicio de sesión y las restricciones para modificar solicitudes, con el fin de preservar la confidencialidad e integridad de la información de los clientes. Esta priorización es preliminar y deberá ajustarse según los resultados de las pruebas de seguridad y la evaluación CVSS.
