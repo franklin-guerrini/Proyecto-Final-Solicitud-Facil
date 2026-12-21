@@ -49,7 +49,7 @@ o comandos.
 En Solicitud Fácil, un atacante podría intentar introducir instrucciones SQL maliciosas en los formularios de registro,
 inicio de sesión o creación de solicitudes.
 
-Control de seguridad: La aplicación utiliza SQLAlchemy para realizar consultas parametrizadas y valida los datos recibidos, reduciendo el riesgo de inyección SQL.
+Control de seguridad: utiliza SQLAlchemy para gestionar las consultas a la base de datos, reduciendo el riesgo de inyección SQL mediante consultas parametrizadas. Se recomienda verificar que todas las operaciones utilicen parámetros seguros y no construyan consultas mediante concatenación de entradas del usuario.
 
 
 ### A06:2025 - Diseño inseguro
@@ -67,8 +67,7 @@ a las cuentas de los usuarios.
 En Solicitud Fácil, un atacante podría intentar acceder a cuentas de clientes mediante contraseñas robadas o múltiples
 intentos de inicio de sesión.
 
-Control de seguridad: La aplicación utiliza Argon2 para proteger las contraseñas y Flask-Limiter para restringir
-los intentos de autenticación a cinco por minuto.
+Control de seguridad: La aplicación utiliza Argon2 para proteger las contraseñas y Flask-Limiter para restringir los intentos de inicio de sesión a cinco por minuto. Se recomienda comprobar la eficacia de esta limitación y evaluar medidas adicionales frente a intentos automatizados de acceso.
 
 
 ### A08:2025 - Fallas de integridad de software o datos
@@ -89,8 +88,7 @@ detectar actividades sospechosas.
 En Solicitud Fácil, la ausencia de registros suficientes podría dificultar la identificación de accesos no
 autorizados o modificaciones indebidas de solicitudes.
 
-Control de seguridad: La aplicación registra eventos de inicio de sesión, intentos fallidos y cambios de estado.
-Se recomienda complementar estos registros con mecanismos de supervisión y alertas de seguridad.
+Control de seguridad: SolicitudFácil registra eventos de autenticación, intentos fallidos y cambios de estado de las solicitudes. Se recomienda verificar que los registros permitan identificar actividades sospechosas sin exponer información sensible e incorporar mecanismos de alerta ante eventos críticos.
 
 
 ### A10:2025 - Manejo incorrecto de condiciones excepcionales
