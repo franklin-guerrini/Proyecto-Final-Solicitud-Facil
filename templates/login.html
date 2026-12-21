@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="auth">
+    <div>
+        <span class="tag">BIENVENIDO</span>
+        <h1>Inicia sesión</h1>
+        <p>Accede para crear y consultar tus solicitudes.</p>
+    </div>
+
+    <form class="card" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <h2>Acceso</h2>
+
+        <label>
+            Usuario
+            <input name="username" required autocomplete="username">
+        </label>
+
+        <label>
+            Contraseña
+            <input type="password"
+                   name="password"
+                   required
+                   autocomplete="current-password">
+        </label>
+
+        <button class="btn" type="submit">Entrar</button>
+    </form>
+</section>
+{% endblock %}

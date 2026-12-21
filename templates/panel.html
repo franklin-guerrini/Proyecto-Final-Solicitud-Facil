@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="heading">
+    <div>
+        <span class="tag">PANEL</span>
+        <h1>Hola, {{ me.username }}</h1>
+
+        <p>
+            {% if me.role == 'admin' %}
+                Todas las solicitudes registradas.
+            {% else %}
+                Tus solicitudes registradas.
+            {% endif %}
+        </p>
+    </div>
+
+    {% if me.role == 'usuario' %}
+        <a class="btn" href="{{ url_for('new_ticket') }}">
+            ＋ Nueva solicitud
+        </a>
+    {% endif %}
+</div>
+
+<section class="card">
+    <h2>Solicitudes</h2>
+
+    {% if tickets %}
+    <div class="table">
+        <table>
+            <tr>
+                <th>Asunto</th>
+
+                {% if me.role == 'admin' %}
+                    <th>Usuario</th>
+                {% endif %}
+
+                <th>Estado</th>
+
+                {% if me.role == 'admin' %}
+                    <th>Actualizar</th>
+                {% endif %}
+            </tr>
+
+            {% for t in tickets %}
+            <tr>
+                <td>
+                    <b>{{ t.subject }}</b>
+                    <small>{{ t.description }}</small>
+                </td>
+
+                {% if me.role == 'admin' %}
+                    <td>{{ t.owner.username }}</td>
+                {% endif %}
+
+              

@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="auth">
+    <div>
+        <span class="tag">NUEVA CUENTA</span>
+        <h1>Regístrate</h1>
+        <p>El registro crea una cuenta de usuario. El administrador se crea por consola.</p>
+    </div>
+
+    <form class="card" method="post">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <h2>Crear cuenta</h2>
+
+        <label>
+            Usuario
+            <input
+                name="username"
+                minlength="3"
+                maxlength="40"
+                pattern="[A-Za-z0-9_]+"
+                autocomplete="username"
+                required>
+        </label>
+
+        <label>
+            Contraseña
+            <input
+                type="password"
+                name="password"
+                minlength="12"
+                autocomplete="new-password"
+                required>
+            <small>Mínimo 12 caracteres.</small>
+        </label>
+
+        <button class="btn" type="submit">Registrarme</button>
+    </form>
+</section>
+{% endblock %}
