@@ -23,7 +23,7 @@
 "Revisa las dependencias de mi proyecto y ayúdame a documentar los controles de seguridad implementados."
 
 ## 4. Correcciones realizadas a los resultados de IA
-- Se revisaron y adaptaron las sugerencias de código a la estructura real del proyecto.
+- Se corrigieron rutas de archivos sugeridas por IA que no coincidían con la estructura del repositorio.
 - Se verificaron las dependencias antes de incorporarlas, evitando duplicaciones.
 - Se corrigieron indicaciones sobre rutas y ubicación de archivos en el repositorio.
 - Se comprobó que las modificaciones no sobrescribieran los avances existentes.
