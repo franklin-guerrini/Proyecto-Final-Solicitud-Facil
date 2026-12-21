@@ -20,8 +20,7 @@ Control de seguridad: La aplicación verifica la autenticación y los permisos d
 Este riesgo ocurre cuando una aplicación utiliza configuraciones inseguras que pueden comprometer la protección de la información.
 En Solicitud Fácil, se identificó una clave secreta predeterminada en Flask y una configuración que permite utilizar cookies de sesión sin el atributo Secure, lo que podría comprometer la seguridad de las sesiones.
 
-Control de seguridad: Configurar una clave secreta robusta mediante variables de entorno y activar COOKIE_SECURE=true
-cuando la aplicación funcione mediante HTTPS.
+Control de seguridad: Se recomienda eliminar el uso de claves secretas predeterminadas y configurar una SECRET_KEY robusta mediante variables de entorno. Además, se debe activar COOKIE_SECURE=true cuando la aplicación funcione mediante HTTPS, para proteger las cookies de sesión durante su transmisión.
 
 
 ### A03:2025 - Fallas en la cadena de suministro de software
