@@ -1,4 +1,4 @@
-name: Análisis SAST con SonarQube Cloud
+name: SonarQube Cloud
 on:
   push:
     branches:
