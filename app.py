@@ -92,7 +92,7 @@ def create_app(config=None):
     # Detrás del proxy de Render: IP real, esquema https y host correctos
     hops = int(os.getenv("PROXY_HOPS", "1"))
     if hops > 0:
-        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=hops, x_proto=hops, x_host=hops)
+        app.wsgi_app = ProxyFix(app.wsgi_app, x_for=hops, x_proto=1, x_host=1)
 
     db.init_app(app)
     csrf.init_app(app)
@@ -200,6 +200,8 @@ def create_app(config=None):
 
     @app.route("/login", methods=["GET", "POST"])
     @limiter.limit("5 per minute", methods=["POST"])
+    @limiter.limit("5 per minute", methods=["POST"],
+                   key_func=lambda: request.form.get("username", "").strip().lower()[:40])
     def login():
         if request.method == "POST":
             username = request.form.get("username", "").strip().lower()[:40]
