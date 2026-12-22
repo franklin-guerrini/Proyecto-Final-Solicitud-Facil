@@ -21,7 +21,10 @@ jobs:
       - name: Instalar dependencias
         run: "pip install --only-binary=:all: -r requirements.txt"
       - name: Generar cobertura
-        run: python -m pytest --cov=app --cov-report=xml:coverage.xml
+        run: |
+          pip install -r requirements.txt pytest pytest-cov
+          python -m pytest --cov=app --cov-report=xml:coverage.xml
+     
       - uses: SonarSource/sonarqube-scan-action@2f77a1ec69fb1d595b06f35ab27e97605bdef703 #v5 
         env: 
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }} 
