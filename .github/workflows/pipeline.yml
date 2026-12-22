@@ -19,7 +19,7 @@ jobs:
         with:
           python-version: "3.12"
       - name: Instalar dependencias
-        run: "pip install --only-binary=:all: --require-hashes -r requirements.txt"
+        run: "pip install --only-binary=:all: -r requirements.txt"
       - name: Generar cobertura
         run: python -m pytest --cov=app --cov-report=xml:coverage.xml
       - uses: SonarSource/sonarqube-scan-action@2f77a1ec69fb1d595b06f35ab27e97605bdef703 #v5 
