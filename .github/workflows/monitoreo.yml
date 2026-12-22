@@ -27,8 +27,7 @@ jobs:
         run: | 
           H=$(curl -sS --retry 4 --retry-delay 20 --retry-all-errors -D - -o /dev/null "$APP_URL/") 
           falta=0 
-          for c in content-security-policy x-content-type-options \ 
-                   x-frame-options strict-transport-security; do 
+          for c in content-security-policy x-content-type-options x-frame-options strict-transport-security; do 
             grep -qi "^$c:" <<< "$H" || { echo "Falta: $c"; falta=1; } 
           done 
           exit $falta 
