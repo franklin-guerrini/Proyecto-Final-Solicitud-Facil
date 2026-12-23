@@ -1,10 +1,6 @@
-# Check 4: análisis estático (SAST)
-
-Proyecto: [SonarQube Cloud](https://sonarcloud.io/summary/overall?id=franklin-guerrini_proyecto-final-solicitud-facil&branch=main)
+# Check 4 — Análisis estático (SAST)
 
 ## Resultado en SonarQube Cloud
-
-Rama `main`, commit `850d100`, 21 de diciembre de 2026.
 
 | Métrica | Resultado |
 |---|---|
@@ -18,13 +14,13 @@ Rama `main`, commit `850d100`, 21 de diciembre de 2026.
 
 ## Triage
 
-No hubo issues que corregir ni aceptar.
+SonarQube Cloud no reportó issues que corregir ni aceptar.
 
 No hay Security Hotspots pendientes de revisar. SonarQube Cloud indica que este concepto está obsoleto y que esos hallazgos ahora aparecen como issues.
 
 ## Análisis complementario
 
-Ejecutado sobre el mismo commit:
+Ejecutado antes de las correcciones:
 
 | Herramienta | Alcance | Resultado |
 |---|---|---|
@@ -33,8 +29,61 @@ Ejecutado sobre el mismo commit:
 
 ## Hallazgos corregidos
 
-La guía pide al menos 3. Los análisis anteriores no reportaron ninguno. Pendiente de la indicación del profesor sobre cómo cumplir este punto.
+Los análisis automáticos no reportaron hallazgos. Los siguientes se encontraron con **revisión manual asistida por IA (Claude)** de `app.py`.
 
-## Evidencias
+Pull request con las tres correcciones: _pendiente de enlace_
 
-Capturas en `docs/evidencias/`: resumen de la rama `main`, lista de issues, Security Hotspots y ejecución del workflow en GitHub Actions.
+### H1. Sesión sin duración máxima (CWE-613)
+
+**Riesgo:** los 30 minutos se renovaban en cada petición; una cookie robada y en uso no vencía hasta cerrar sesión.
+
+Antes:
+```python
+if candidate and candidate.session_version == session.get("sv"):
+```
+Después (y en `login()` se guarda `session["iat"] = int(time.time())`):
+```python
+if (candidate and candidate.session_version == session.get("sv")
+        and time.time() - session.get("iat", 0) < MAX_SESSION):
+```
+Commit: _pendiente de enlace_
+
+### H2. Condición de carrera en el registro (CWE-362)
+
+**Riesgo:** dos registros simultáneos del mismo usuario podían provocar un error 500.
+
+Antes:
+```python
+db.session.add(User(username=username, password_hash=ph.hash(password), role="usuario"))
+db.session.commit()
+```
+Después:
+```python
+try:
+    db.session.add(User(username=username, password_hash=ph.hash(password), role="usuario"))
+    db.session.commit()
+except IntegrityError:
+    db.session.rollback()
+    flash("No se pudo crear la cuenta con esos datos.", "danger")
+```
+Commit: _pendiente de enlace_
+
+### H3. Creación de solicitudes sin límite propio (CWE-770)
+
+**Riesgo:** una cuenta podía llenar la base de datos con solicitudes basura.
+
+Antes:
+```python
+@app.route("/nueva", methods=["GET", "POST"])
+@logged_in
+def new_ticket():
+```
+Después:
+```python
+@app.route("/nueva", methods=["GET", "POST"])
+@limiter.limit("10 per minute", methods=["POST"],
+               key_func=lambda: f"user:{session.get('uid')}",
+               override_defaults=False)
+@logged_in
+def new_ticket():
+```
