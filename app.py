@@ -199,8 +199,8 @@ def create_app(config=None):
         return render_template("register.html")
 
     @app.route("/login", methods=["GET", "POST"])
-    @limiter.limit("5 per minute", methods=["POST"])
-    @limiter.limit("5 per minute", methods=["POST"],
+    @limiter.limit("2 per minute", methods=["POST"])
+    @limiter.limit("2 per minute", methods=["POST"],
                    key_func=lambda: request.form.get("username", "").strip().lower()[:40])
     def login():
         if request.method == "POST":
